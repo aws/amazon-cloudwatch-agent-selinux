@@ -264,9 +264,10 @@ allow amazon_cloudwatch_agent_t self:netlink_route_socket { create bind write re
 # -- Read, open, and search directories.
 # -- Read files and symbolic links.
 # -- Map executable binaries (bin_t).
-allow amazon_cloudwatch_agent_t file_type:dir { read getattr open search };
-allow amazon_cloudwatch_agent_t file_type:file { read getattr open };
-allow amazon_cloudwatch_agent_t file_type:lnk_file { read getattr };
+# Keep the broad rules below consistent with the restrictions later in this policy.
+allow amazon_cloudwatch_agent_t { file_type -shadow_t }:dir { read getattr open search };
+allow amazon_cloudwatch_agent_t { file_type -shadow_t }:file { read getattr open };
+allow amazon_cloudwatch_agent_t { file_type -shadow_t }:lnk_file { read getattr };
 allow amazon_cloudwatch_agent_t random_device_t:chr_file { getattr open read };
 allow amazon_cloudwatch_agent_t bin_t:file { map execute execute_no_trans };
 allow amazon_cloudwatch_agent_t fs_t:filesystem getattr;
